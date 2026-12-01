@@ -1,0 +1,7 @@
+{
+  "name": "cat-diary",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
