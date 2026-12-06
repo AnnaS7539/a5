@@ -1,2 +1,40 @@
 // For information on how to create your own theme, please refer to:
 // https://ionicframework.com/docs/theming/
+html[data-care-theme='blue'] {
+  --care-accent: 30, 100, 160;
+}
+
+html[data-care-theme='green'] {
+  --care-accent: 60, 110, 80;
+}
+
+html[data-care-theme='pink'] {
+  --care-accent: 165, 60, 100;
+}
+
+@media (prefers-color-scheme: dark) {
+  html[data-care-theme='blue'] {
+    --care-accent: 130, 190, 245;
+  }
+
+  html[data-care-theme='green'] {
+    --care-accent: 150, 200, 160;
+  }
+
+  html[data-care-theme='pink'] {
+    --care-accent: 245, 160, 195;
+  }
+
+  html[data-care-theme] {
+    --care-contrast: black;
+  }
+}
+
+html[data-care-theme] {
+  --ion-color-primary: rgb(var(--care-accent));
+  --care-card-background: color-mix(in srgb, var(--ion-color-primary) 8%, var(--ion-card-background, white));
+  --ion-color-primary-rgb: var(--care-accent);
+  --ion-color-primary-contrast: var(--care-contrast, white);
+  --ion-color-primary-shade: color-mix(in srgb, var(--ion-color-primary), black 10%);
+  --ion-color-primary-tint: color-mix(in srgb, var(--ion-color-primary), white 10%);
+}

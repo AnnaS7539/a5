@@ -10,5 +10,6 @@ ion-card {
 }
 
 ion-toast {
-  --background: color-mix(in srgb, var(--ion-color-primary) 18%, white);
+  --background: color-mix(in srgb, var(--ion-color-primary) 18%, var(--ion-card-background, white));
+  --color: var(--ion-text-color, black);
 }

@@ -35,3 +35,16 @@
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
 @import '@ionic/angular/css/palettes/dark.system.css';
+
+ion-app {
+  background: white;
+  --ion-toolbar-background: var(--ion-background-color, white);
+  --ion-tab-bar-background: var(--ion-background-color, white);
+}
+
+@media (min-width: 800px) {
+  .ion-page > ion-content {
+    --padding-start: calc((100% - 800px) / 2);
+    --padding-end: var(--padding-start);
+  }
+}
