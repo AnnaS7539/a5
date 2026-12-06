@@ -1,15 +1,68 @@
-<ion-header [translucent]="true">
+<ion-header>
   <ion-toolbar>
     <ion-title>Today</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Today</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content>
+  <!-- choose date -->
+  <ion-item>
+    Date
+    <ion-datetime-button datetime="date"></ion-datetime-button>
+    <!-- Today button -->
+    <ion-button slot="end" (click)="selectDate(localToday())"> Today </ion-button>
+  </ion-item>
 
-  <app-explore-container name="Today"></app-explore-container>
+  <ion-popover [keepContentsMounted]="true">
+    <ng-template>
+      <ion-datetime id="date" presentation="date" [value]="selectedDate" [showDefaultButtons]="true"
+        (ionChange)="selectDate($event.detail.value)"></ion-datetime>
+    </ng-template>
+  </ion-popover>
+
+  @if (checklist; as day) {
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>
+        @if (day.completed.size === tasks.length) {
+        All done for today.
+        <span class="cat-message">Meow. Thank you.</span>
+        } @else {
+        {{ day.completed.size }} / {{ tasks.length }} Complete
+        }
+      </ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+
+      <ion-progress-bar [value]="day.completed.size / tasks.length"></ion-progress-bar>
+
+      <ion-grid>
+        <ion-row class="ion-justify-content-center">
+          <ion-col size="8" size-sm="5" size-md="3">
+            <ion-img [src]="progressPhoto"></ion-img>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-list>
+    @for (task of tasks; track task.label) {
+    <app-care-category [category]="categoryFor(task, day)" (categoryChange)="setTaskDone(day, task.label, $event)"
+      (changeItem)="setItem(day, task.label, $event)" (custom)="addItem(day, task, $event)" />
+    }
+  </ion-list>
+
+  <div class="ion-padding-horizontal">
+    <ion-button expand="block" [disabled]="day.status() === 'saving' || day.status() === 'saved'" (click)="save()">
+      {{ day.status() === 'saving' ? 'Saving…' : day.status() === 'saved' ? 'Saved' : 'Save' }}
+    </ion-button>
+  </div>
+
+  <ion-toast [isOpen]="day.completed.size === tasks.length && day.status() === 'ready'"
+    message="Save to see Fun Fact in History." [duration]="2500" position="top"></ion-toast>
+  }
+  <ion-toast [isOpen]="showSaved()" message="Save success" [duration]="2000" position="top"
+    (didDismiss)="showSaved.set(false)"></ion-toast>
 </ion-content>

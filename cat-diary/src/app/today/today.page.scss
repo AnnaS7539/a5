@@ -1,0 +1,14 @@
+ion-card {
+  --background: var(--care-card-background, white);
+}
+
+.cat-message {
+  display: block; //change line
+  color: var(--ion-color-primary);
+  font-family: 'Kablammo', system-ui, sans-serif;
+  font-size: 1.7rem;
+}
+
+ion-toast {
+  --background: color-mix(in srgb, var(--ion-color-primary) 18%, white);
+}
