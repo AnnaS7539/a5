@@ -1,7 +1,7 @@
-import { Component, EnvironmentInjector, inject } from '@angular/core';
+import { Component, EnvironmentInjector, inject, signal } from '@angular/core';
 import { IonTabs, IonTabBar, IonTabButton, IonIcon, IonLabel } from '@ionic/angular';
 import { addIcons } from 'ionicons';
-import { pawOutline, calendarOutline, settingsOutline } from 'ionicons/icons';
+import { paw, pawOutline, calendar, calendarOutline, settings, settingsOutline } from 'ionicons/icons';
 
 @Component({
   selector: 'app-tabs',
@@ -10,9 +10,10 @@ import { pawOutline, calendarOutline, settingsOutline } from 'ionicons/icons';
   imports: [IonTabs, IonTabBar, IonTabButton, IonIcon, IonLabel],
 })
 export class TabsPage {
+  readonly selectedTab = signal('');
   public environmentInjector = inject(EnvironmentInjector);
 
   constructor() {
-    addIcons({ pawOutline, calendarOutline, settingsOutline });
+    addIcons({ paw, pawOutline, calendar, calendarOutline, settings, settingsOutline });
   }
 }

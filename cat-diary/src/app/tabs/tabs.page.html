@@ -1,18 +1,26 @@
-<ion-tabs>
+<ion-tabs (ionTabsWillChange)="selectedTab.set($event.tab)">
   <ion-tab-bar slot="bottom">
+    <!-- today page -->
     <ion-tab-button tab="today" href="/today">
-      <ion-icon aria-hidden="true" name="paw-outline"></ion-icon>
-      <ion-label>Today</ion-label>
+      <ion-icon [name]="selectedTab() === 'today' ? 'paw' : 'paw-outline'"></ion-icon>
+      <ion-label>
+        Today
+      </ion-label>
     </ion-tab-button>
-
+    <!-- history page -->
     <ion-tab-button tab="history" href="/history">
-      <ion-icon aria-hidden="true" name="calendar-outline"></ion-icon>
-      <ion-label>History</ion-label>
+      <ion-icon [name]="selectedTab() === 'history' ? 'calendar' : 'calendar-outline'"></ion-icon>
+      <ion-label>
+        History
+      </ion-label>
+    </ion-tab-button>
+    <!-- setting page -->
+    <ion-tab-button tab="settings" href="/settings">
+      <ion-icon [name]="selectedTab() === 'settings' ? 'settings' : 'settings-outline'"></ion-icon>
+      <ion-label>
+        Settings
+      </ion-label>
     </ion-tab-button>
 
-    <ion-tab-button tab="settings" href="/settings">
-      <ion-icon aria-hidden="true" name="settings-outline"></ion-icon>
-      <ion-label>Settings</ion-label>
-    </ion-tab-button>
   </ion-tab-bar>
 </ion-tabs>
