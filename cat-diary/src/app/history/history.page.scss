@@ -1,0 +1,60 @@
+.history-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  padding: 12px;
+}
+
+@media (min-width: 768px) {
+  .history-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.history-grid>ion-item {
+  grid-column: 1 / -1;
+}
+
+ion-card {
+  --background: color-mix(in srgb, var(--ion-color-primary) 15%, white);
+  --color: #303030;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-color-scheme: dark) {
+  ion-card {
+    --background: color-mix(in srgb, var(--ion-color-primary) 10%, #292929);
+    --color: #ededed;
+  }
+}
+
+ion-card-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+ion-card-header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.delete-record {
+  margin: 0;
+  min-width: 45px;
+  min-height: 45px;
+  font-size: 1.5rem;
+}
+
+.completion {
+  color: color-mix(in srgb, var(--color) 80%, var(--background));
+}
+
+ion-card-content h2 {
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(var(--care-accent), 0.3);
+  color: var(--ion-color-primary);
+}

@@ -1,9 +1,10 @@
 import { formatDate } from '@angular/common';
 import { Component, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import type { OnInit, WritableSignal } from '@angular/core';
 import { IonButton, IonCard, IonCardContent, IonCardHeader, IonCardTitle, IonCol, IonContent, IonGrid, IonHeader, IonImg, IonDatetime, IonDatetimeButton, IonPopover, IonItem, IonList, IonProgressBar, IonRow, IonTitle, IonToast, IonToolbar } from '@ionic/angular';
 
-import { addCustomActivity, categories, listCustomActivities, readCareRecord, saveCareRecord } from '../care-records';
+import { addCustomActivity, categories, deletedRecord, listCustomActivities, readCareRecord, saveCareRecord } from '../care-records';
 import type { CustomActivity } from '../care-records';
 
 import { CareCategoryComponent } from './care-category.component';
@@ -30,6 +31,14 @@ export class TodayPage implements OnInit {
   readonly showSaved = signal(false);
   readonly customActivities = signal<CustomActivity[]>([]);
   private readonly checklists = new Map<string, WritableSignal<DayChecklist | undefined>>();
+
+  // reset the checklist deleted from history
+  constructor() {
+    deletedRecord.pipe(takeUntilDestroyed()).subscribe((date) => {
+      this.checklists.delete(date);
+      if (this.selectedDate === date) void this.selectDate(date);
+    });
+  }
 
   // show photo for the last completed task
   get progressPhoto(): string {

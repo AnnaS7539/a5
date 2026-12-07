@@ -1,15 +1,72 @@
-<ion-header [translucent]="true">
+<ion-header>
   <ion-toolbar>
-    <ion-title>History</ion-title>
+    <ion-title>
+      History
+    </ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">History</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content>
+  <ion-item>
+    Date
+    <ion-datetime-button datetime="history-date">
+      @if (!date) {
+      <span slot="date-target">Select date</span>
+      }
+    </ion-datetime-button>
 
-  <app-explore-container name="History"></app-explore-container>
+    <ion-button slot="end" (click)="date = ''">
+      All dates
+    </ion-button>
+  </ion-item>
+
+  <ion-popover [keepContentsMounted]="true">
+    <ng-template>
+      <ion-datetime id="history-date" presentation="date" [value]="date || null" [showDefaultButtons]="true"
+        (ionChange)="filterByDate($event.detail.value)"></ion-datetime>
+    </ng-template>
+  </ion-popover>
+
+  @if (visibleRecords; as entries) {
+  <div class="history-grid">
+    @for (record of entries; track record.date) {
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>
+          {{ record.date }}
+        </ion-card-title>
+        <ion-button class="delete-record" fill="clear" (click)="remove(record.date)">×</ion-button>
+      </ion-card-header>
+
+      <ion-card-content>
+        <p class="completion">{{ record.completedTasks.length }} / {{ categories.length }} complete</p>
+        @for (category of categories; track category.label) {
+        @let items = record.details?.[category.label];
+        @if (record.completedTasks.includes(category.label) || items?.length) {
+        <p><strong>{{ category.label }}</strong> · {{ items?.join(', ') || 'Completed' }}</p>
+        }
+        }
+        @if (record.fact || record.rewardUnlocked) {
+        <h2><b>Cat fun fact</b></h2>
+        }
+        @if (record.fact) {
+        <p>{{ record.fact }}</p>
+        }
+        @else if (record.rewardUnlocked) {
+        <p>Your reward is unlocked. Connect to the internet to load it.</p>
+
+        <ion-button fill="clear" [disabled]="pendingFacts().includes(record.date)" (click)="getFact(record.date)">
+          Load cat fact
+        </ion-button>
+        }
+      </ion-card-content>
+    </ion-card>
+    }
+    @empty {
+    <ion-item>
+      {{ date ? 'No saved entry for this date.' : 'No saved entries yet.' }}
+    </ion-item>
+    }
+  </div>
+  }
 </ion-content>
